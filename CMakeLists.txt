@@ -5,12 +5,14 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
 
 add_executable(PolyChip8_RANDRIANTSOA
+    ${CMAKE_SOURCE_DIR}/src/ram/chip8_ram.c
     ${CMAKE_SOURCE_DIR}/src/example.c
     ${CMAKE_SOURCE_DIR}/src/main.c
 )
 
 target_include_directories(PolyChip8_RANDRIANTSOA PRIVATE
     ${CMAKE_SOURCE_DIR}/include
+    ${CMAKE_SOURCE_DIR}/include/ram
     ${CMAKE_SOURCE_DIR}/lib/include
     ${CMAKE_SOURCE_DIR}/lib/lib/SDL2-32-10/SDL2-2.32.10_Mingw32/x86_64-w64-mingw32/include
 )

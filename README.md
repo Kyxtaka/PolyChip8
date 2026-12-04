@@ -3,6 +3,9 @@ Author: Nathan RANDRIANTSOA
 Git account: Kyxtaka
 Email: nathan.randriantsoa.pro@gmail.com
 
+This code managament and quality of this project is based from what I learn in my BUT3 in software developement
+For some example of code implementation --> refers to my previous repo Kyxtaka/TDTP-C or my School OpenGL TP
+
 # PolyChip8 Development Setup
 
 This guide describes the tools and SDL2 dependency needed to work on PolyChip8.
