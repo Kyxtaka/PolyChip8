@@ -20,11 +20,11 @@
 *.gch
 *.pch
 
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
+# Libraries -- commented by RANDRIANTSA & MANAMBITSOA To share lib on git
+# *.lib
+# *.a
+# *.la
+# *.lo
 
 # Shared objects (inc. Windows DLLs)
 *.dll

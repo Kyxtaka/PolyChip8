@@ -3,6 +3,9 @@ Author: Nathan RANDRIANTSOA
 Git account: Kyxtaka
 Email: nathan.randriantsoa.pro@gmail.com
 
+This code managament and quality of this project is based from what I learn in my BUT3 in software developement
+For some example of code implementation --> refers to my previous repo Kyxtaka/TDTP-C or my School OpenGL TP
+
 # PolyChip8 Development Setup
 
 This guide describes the tools and SDL2 dependency needed to work on PolyChip8.
@@ -14,6 +17,16 @@ Choose one compiler/toolchain for your platform and one way to provide SDL2.
 - CMake 3.21 or newer (the project uses CMake Presets version 3)
 - A C compiler and its build tools
 - SDL2 development files
+
+## Requirements installation tuto
+
+### Msys64 & GCC MinGW
+
+Go to the  : ![VS code gcc installation doc](https://code.visualstudio.com/docs/cpp/config-mingw)
+ 
+### C CMake tool set up
+
+Go to the : ![Download page for CMake](https://cmake.org/download/)
 
 ## Windows with GCC (MSYS2 UCRT64)
 
