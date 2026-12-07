@@ -18,6 +18,16 @@ Choose one compiler/toolchain for your platform and one way to provide SDL2.
 - A C compiler and its build tools
 - SDL2 development files
 
+## Requirements installation tuto
+
+### Msys64 & GCC MinGW
+
+Go to the  : ![VS code gcc installation doc](https://code.visualstudio.com/docs/cpp/config-mingw)
+ 
+### C CMake tool set up
+
+Go to the : ![Download page for CMake](https://cmake.org/download/)
+
 ## Windows with GCC (MSYS2 UCRT64)
 
 Install MSYS2 and open the **UCRT64** terminal. Install SDL2 and `pkg-config`:
