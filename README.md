@@ -18,6 +18,15 @@ Choose one compiler/toolchain for your platform and one way to provide SDL2.
 - A C compiler and its build tools
 - SDL2 development files
 
+## Dev rules: 
+
+- alayws format code before pushing `prettier code formatter`
+- always fetch targeted branch
+
+## Debug
+You can debug your code with C/C++ vscode debugger, by clicking on the debug icon and choose (gdb) Launch Debug
+
+Nota: Ensure to compile the project before any debugging
 ## Requirements installation tuto
 
 ### Msys64 & GCC MinGW
