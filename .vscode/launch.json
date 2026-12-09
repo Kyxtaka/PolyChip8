@@ -4,7 +4,7 @@
             "name": "(gdb) Launch Dubug",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/bin/PolyChip8_RANDRIANTSOA.exe",
+            "program": "${workspaceFolder}/bin/PolyChip8_RANDRIANTSOA_MANAMBITSOA.exe",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${fileDirname}",
