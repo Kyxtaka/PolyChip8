@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 #define RAM_SATUS_DEFAULT 0
 #define RAM_ERROR_FAILED_TO_ALLOCATE 1

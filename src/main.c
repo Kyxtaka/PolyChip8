@@ -4,7 +4,7 @@
 int main(int argc, char *argv[])
 {
     printf("argc: %d\n", argc);
-    go();
+    // go();
     // if (argc <= 1) {
     //     printf("rom path missing\n");
     //     exit(1);
