@@ -1,6 +1,7 @@
 #ifndef _CHIP8_CPU_H_
 #define _CHIP8_CPU_H_
 #include <stdint.h>
+#include <stdlib.h>
 #include "chip8_ram.h"
 // #include "display/display.h"
 
@@ -21,36 +22,43 @@
 typedef struct
 {
     uint16_t values[16];
-    uint8_t sp = 0xF;
+    uint8_t sp;
 } chip8_stack;
 
 typedef struct
 {
     uint8_t Vx[16];
     uint16_t I;
-    uint16_t pc = 0x200;
+    uint16_t pc;
     uint8_t dt;
     uint8_t st;
     chip8_stack *stack;
     chip8_ram_t *ram;
 } chip8_cpu;
 
-// cpu & stack init
-static chip8_stack *init_stack();
-static void destroy_stack(chip8_stack *stack);
+/**
+ * @brief init a chip8 CPU Emulator
+ *
+ * @param ram* The pointer to the structure that evumalte the RAM of the chip8 console
+ * @return chip8_cpu* A pointer that refers to the CPU struct
+ */
 chip8_cpu *init_cpu(chip8_ram_t *ram);
 void destroy_cpu(chip8_cpu *cpu);
 
 // stack function
-void add_to_stack(chip8_stack *stack, uint16_t value);
-uint16_t pop_stack(chip8_stack *stack);
+chip8_stack *init_stack();
+static void destroy_stack(chip8_stack *stack);
+void push(chip8_stack *stack, uint16_t value);
+uint16_t pop(chip8_stack *stack);
+bool is_empty(chip8_stack *stack);
+bool is_full(chip8_stack *stack);
+void stack_reset(chip8_stack *stack);
 
 // core functions
 uint16_t fetch_op_code(chip8_ram_t *ram, uint16_t address);
 uint8_t get_op_code_type(uint16_t op_code);
 void decode_op_code();
 // uint8_t get_operation_mask(uint16_t opcode);
-
 
 // execute instruction cylcle
 void cpu_fetch_execute(chip8_cpu *cpu);
