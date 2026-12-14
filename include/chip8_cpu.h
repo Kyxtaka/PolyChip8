@@ -21,14 +21,14 @@
 typedef struct
 {
     uint16_t values[16];
-    uint8_t sp = 0xF;
+    uint8_t sp;
 } chip8_stack;
 
 typedef struct
 {
     uint8_t Vx[16];
     uint16_t I;
-    uint16_t pc = 0x200;
+    uint16_t pc;
     uint8_t dt;
     uint8_t st;
     chip8_stack *stack;
