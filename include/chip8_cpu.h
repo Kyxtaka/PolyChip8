@@ -47,9 +47,9 @@ void destroy_cpu(chip8_cpu *cpu);
 
 // stack function
 chip8_stack *init_stack();
-static void destroy_stack(chip8_stack *stack);
-void push(chip8_stack *stack, uint16_t value);
-uint16_t pop(chip8_stack *stack);
+bool destroy_stack(chip8_stack *stack);
+bool push(chip8_stack *stack, uint16_t value);
+bool pop(chip8_stack *stack, uint16_t *out_value);
 bool is_empty(chip8_stack *stack);
 bool is_full(chip8_stack *stack);
 void stack_reset(chip8_stack *stack);

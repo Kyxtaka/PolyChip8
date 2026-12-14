@@ -16,7 +16,7 @@ target_include_directories(PolyChip8_RANDRIANTSOA_MANAMBITSOA PRIVATE
     ${CMAKE_SOURCE_DIR}/include
     ${CMAKE_SOURCE_DIR}/include/ram
     ${CMAKE_SOURCE_DIR}/lib/include
-    ${CMAKE_SOURCE_DIR}/lib/lib/SDL2-32-10/SDL2-2.32.10_Mingw32/x86_64-w64-mingw32/include
+    # ${CMAKE_SOURCE_DIR}/lib/lib/SDL2-32-10/SDL2-2.32.10_Mingw32/x86_64-w64-mingw32/include
 )
 
 # Using pkg-config to find SDL2

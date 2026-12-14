@@ -1,7 +1,7 @@
 #include "chip8_cpu.h"
 
 // ---------------------- STACK IMPLEMENTATION ------------------------- //
-static chip8_stack *init_stack()
+chip8_stack *init_stack()
 {
     chip8_stack *stack = calloc(1, sizeof(chip8_stack));
     if (stack == NULL)
@@ -9,6 +9,8 @@ static chip8_stack *init_stack()
         printf("Failed to allocate stack memory");
         return NULL;
     }
+    for (uint8_t i = 0; i <= 0xF; i++)
+        stack->values[i] = 0x0;
     stack->sp = 0x0;
     return stack;
 }
@@ -27,52 +29,57 @@ bool is_empty(chip8_stack *stack)
     return stack->sp == 0x0;
 }
 
-void push(chip8_stack *stack, uint16_t value)
+bool push(chip8_stack *stack, uint16_t value)
 {
     if (stack == NULL || is_full(stack))
-        return NULL;
+        return false;
     stack->values[stack->sp++] = value;
+    return true;
 }
 
-uint16_t pop(chip8_stack *stack)
+bool pop(chip8_stack *stack, uint16_t *out_value)
 {
     if (stack == NULL || is_empty(stack))
-        return NULL;
-    uint16_t value = stack->values[--stack->sp];
-    return value;
+        return false;
+    *out_value = stack->values[--stack->sp];
+    return true;
 }
 
 void stack_reset(chip8_stack *stack)
 {
     if (stack == NULL)
-        return NULL;
+        return;
     for (uint8_t i = 0x0; i < 0xF + 1; i++)
     {
-        stack->values[i] = NULL;
+        stack->values[i] = 0x0;
     }
     stack->sp = 0x0;
 }
 
-void destroy_stack(chip8_stack *stack)
+bool destroy_stack(chip8_stack *stack)
 {
     if (stack == NULL)
-        return NULL;
+        return false;
     free(stack);
+    return true;
 }
 
 // ---------------------- CPU IMPLEMENTATION ------------------------- //
 
-chip8_cpu *init_cpu()
+chip8_cpu *init_cpu(chip8_ram_t *ram)
 {
     chip8_cpu *cpu = calloc(1, sizeof(chip8_cpu));
     if (cpu == NULL)
     {
         return NULL;
     }
-    cpu->I = NULL; // I don't know, we will provide it later
+    for (uint8_t i = 0x0; i <= 0xF; i++)
+        cpu->Vx[i] = 0x0;
+    cpu->I = 0x0; // I don't know, we will provide it later
     cpu->pc = 0x200;
     cpu->dt = 0x0; // Same I don't know whats the default value
     cpu->st = 0x0; // Still don't know what will ne the default value
     cpu->stack = init_stack();
-    cpu->ram = chip8_ram_init();
+    cpu->ram = ram;
+    return cpu;
 }

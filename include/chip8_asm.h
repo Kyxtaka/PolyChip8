@@ -2,16 +2,17 @@
 #define _CHIP8_ASM_H
 #include <stdint.h>
 #include <stdbool.h>
-#include "display/display.h"
 #include "chip8_cpu.h"
 #include "chip8_ram.h"
+#include <"display/display.h">
+#include <stdio.h>
 
 /**
  * @brief Clears the current display
  * 
  * @param display Display object 
  */
-void CLS(Display *display);
+void CLS(struct Display *display);
 
 /**
  * @brief 
@@ -24,7 +25,7 @@ void CLS(Display *display);
  * @param n 
  * @param ram 
  */
-void DRW(Display *display, uint16_t *I, uint8_t *Vx_t[16], uint8_t Vx, uint8_t Vy, uint8_t n, chip8_ram_t *ram);
+void DRW(struct Display *display, uint16_t *I, uint8_t *Vx_t[16], uint8_t Vx, uint8_t Vy, uint8_t n, chip8_ram_t *ram);
 
 /**
  * @brief 
