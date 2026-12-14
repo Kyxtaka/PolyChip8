@@ -4,7 +4,7 @@
 #include <stdbool.h>
 #include "chip8_cpu.h"
 #include "chip8_ram.h"
-#include <"display/display.h">
+#include <display/display.h>
 #include <stdio.h>
 
 /**
