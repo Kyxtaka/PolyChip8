@@ -103,3 +103,4 @@ vcpkg_installed/
 
 # End of https://www.toptal.com/developers/gitignore/api/c,c++,cmake,vcpkg
 .cmake/
+.vscode/c_cpp_properties.json
