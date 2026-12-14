@@ -8,6 +8,8 @@ add_executable(PolyChip8_RANDRIANTSOA_MANAMBITSOA
     ${CMAKE_SOURCE_DIR}/src/ram/chip8_ram.c
     ${CMAKE_SOURCE_DIR}/src/example.c
     ${CMAKE_SOURCE_DIR}/src/main.c
+    ${CMAKE_SOURCE_DIR}/src/chip8_cpu.c
+    ${CMAKE_SOURCE_DIR}/src/chip8_asm.c
 )
 
 target_include_directories(PolyChip8_RANDRIANTSOA_MANAMBITSOA PRIVATE

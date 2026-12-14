@@ -32,5 +32,5 @@ void LAR(uint16_t *I, uint16_t I_value);
 /// @brief Replace the pc counter to nnn value in the memory
 /// @param pc 
 /// @param nnn 
-void JMP(uint16_t *pc, unint16_t nnn);
+void JMP(uint16_t *pc, uint16_t nnn);
 #endif
