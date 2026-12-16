@@ -20,11 +20,11 @@
 *.gch
 *.pch
 
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
+# Libraries -- commented by RANDRIANTSA & MANAMBITSOA To share lib on git
+# *.lib
+# *.a
+# *.la
+# *.lo
 
 # Shared objects (inc. Windows DLLs)
 *.dll
@@ -103,3 +103,4 @@ vcpkg_installed/
 
 # End of https://www.toptal.com/developers/gitignore/api/c,c++,cmake,vcpkg
 .cmake/
+.vscode/c_cpp_properties.json
