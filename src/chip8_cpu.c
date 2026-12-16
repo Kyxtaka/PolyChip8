@@ -1,9 +1,9 @@
 #include "chip8_cpu.h"
 
 // ---------------------- STACK IMPLEMENTATION ------------------------- //
-chip8_stack *init_stack()
+chip8_stack_t *init_stack()
 {
-    chip8_stack *stack = calloc(1, sizeof(chip8_stack));
+    chip8_stack_t *stack = calloc(1, sizeof(chip8_stack_t));
     if (stack == NULL)
     {
         printf("Failed to allocate stack memory");
@@ -15,21 +15,21 @@ chip8_stack *init_stack()
     return stack;
 }
 
-bool is_full(chip8_stack *stack)
+bool is_full(chip8_stack_t *stack)
 {
     if (stack == NULL)
         return NULL;
     return stack->sp > 0xF;
 }
 
-bool is_empty(chip8_stack *stack)
+bool is_empty(chip8_stack_t *stack)
 {
     if (stack == NULL)
         return NULL;
     return stack->sp == 0x0;
 }
 
-bool push(chip8_stack *stack, uint16_t value)
+bool push(chip8_stack_t *stack, uint16_t value)
 {
     if (stack == NULL || is_full(stack))
         return false;
@@ -37,7 +37,7 @@ bool push(chip8_stack *stack, uint16_t value)
     return true;
 }
 
-bool pop(chip8_stack *stack, uint16_t *out_value)
+bool pop(chip8_stack_t *stack, uint16_t *out_value)
 {
     if (stack == NULL || is_empty(stack))
         return false;
@@ -45,7 +45,7 @@ bool pop(chip8_stack *stack, uint16_t *out_value)
     return true;
 }
 
-void stack_reset(chip8_stack *stack)
+void stack_reset(chip8_stack_t *stack)
 {
     if (stack == NULL)
         return;
@@ -56,7 +56,7 @@ void stack_reset(chip8_stack *stack)
     stack->sp = 0x0;
 }
 
-bool destroy_stack(chip8_stack *stack)
+bool destroy_stack(chip8_stack_t *stack)
 {
     if (stack == NULL)
         return false;
@@ -66,9 +66,9 @@ bool destroy_stack(chip8_stack *stack)
 
 // ---------------------- CPU IMPLEMENTATION ------------------------- //
 
-chip8_cpu *init_cpu(chip8_ram_t *ram)
+chip8_cpu_t *init_cpu(chip8_ram_t *ram)
 {
-    chip8_cpu *cpu = calloc(1, sizeof(chip8_cpu));
+    chip8_cpu_t *cpu = calloc(1, sizeof(chip8_cpu_t));
     if (cpu == NULL)
     {
         return NULL;
