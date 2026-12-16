@@ -1,5 +1,5 @@
-#ifndef _CHIP8_ASM_H
-#define _CHIP8_ASM_H
+#ifndef _CHIP8_ASM_H_
+#define _CHIP8_ASM_H_
 #include <stdint.h>
 #include <stdbool.h>
 #include "chip8_cpu.h"

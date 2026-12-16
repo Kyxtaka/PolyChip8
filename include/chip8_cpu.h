@@ -1,5 +1,5 @@
-#ifndef _chip8_cpu_t_H_
-#define _chip8_cpu_t_H_
+#ifndef _CHIP8_CPU_H_
+#define _CHIP8_CPU_H_
 #include <stdint.h>
 #include <stdlib.h>
 #include "chip8_ram.h"
