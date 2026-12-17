@@ -48,6 +48,7 @@ int DRW(struct Display *display, uint16_t *I, uint8_t *Vx_t[16], uint8_t Vx, uin
     }
     if (Display_DRW(display, sprite, *Vx_t[Vx], *Vx_t[Vy], Vx_t[0xF]))
         return 1;
+    Display_update(display);
     return 0;
 }
 
