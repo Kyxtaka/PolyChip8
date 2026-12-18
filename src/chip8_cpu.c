@@ -83,3 +83,108 @@ chip8_cpu_t *chip8_cpu_init(chip8_ram_t *ram)
     cpu->ram = ram;
     return cpu;
 }
+
+// TODO chip8_cpu_fetch
+uint16_t chip8_cpu_fetch(chip8_cpu_t *cpu)
+{
+    uint16_t op_code = chip8_ram_fetch_op_code(cpu->ram, cpu->pc);
+    cpu->pc = cpu->pc + 2;
+    return op_code;
+}
+
+// TODO chip8_decode_op implement remaining test case for decoing op
+op_code_t chip8_decode_op(uint16_t op_code)
+{
+    uint8_t byte_offset_0 = (uint8_t)OP_VALUE_OFFSET0(op_code); // the firs 4 bits from the right
+    // uint8_t byte_offset_1 = (uint8_t)OP_VALUE_OFFSET1(op_code);
+    uint8_t byte_offset_2 = (uint8_t)OP_VALUE_OFFSET2(op_code);
+    uint8_t byte_offset_3 = (uint8_t)OP_VALUE_OFFSET3(op_code);
+    op_code_t op = NOT_IMPLEMENTED;
+    switch (byte_offset_3)
+    {
+    case 0x0:
+        if (byte_offset_2 != 0x0)
+        {
+
+            break;
+        }
+        else
+        {
+            if (byte_offset_0 == 0x0)
+            {
+                op = OP_CLS;
+            }
+            else if (byte_offset_0 == 0xE)
+            {
+            }
+            break;
+        }
+    case 0x1:
+        op = OP_JMP;
+        break;
+    case 0x2:
+    case 0x3:
+    case 0x4:
+    case 0x5:
+    case 0x6:
+        op = OP_LVR;
+        break;
+    case 0x7:
+    case 0x8:
+    case 0x9:
+    case 0xA:
+        op = OP_LAR;
+        break;
+    case 0xB:
+    case 0xC:
+    case 0xD:
+        op = OP_DRW;
+        break;
+    case 0xE:
+    case 0xF:
+    }
+    return op;
+}
+
+// TODO Finish Implementation of cpu_execute_op
+int chip8_cpu_execute_op(op_code_t op_code, chip8_cpu_t *cpu, uint16_t op_code_value, struct Display *display)
+{
+    int success = 0;
+    switch (op_code)
+    {
+    case OP_CLS:
+        success = CLS(display);
+        break;
+
+    case OP_JMP:
+        uint16_t extracted_bytes = (uint16_t)(op_code_value & 0x0FFF);
+        JMP(&cpu->pc, extracted_bytes);
+        break;
+
+    case OP_LVR:
+        LVR(cpu->Vx, OP_VALUE_OFFSET2(op_code_value), (uint8_t)(op_code_value & 0x00FF));
+        break;
+
+    case OP_LAR:
+        LAR(&cpu->I, (uint16_t)(op_code_value & 0x0FFF));
+        break;
+
+    case OP_DRW:
+        success = DRW(display, &cpu->I, cpu->Vx, OP_VALUE_OFFSET2(op_code_value), OP_VALUE_OFFSET1(op_code_value), OP_VALUE_OFFSET0(op_code_value), cpu->ram);
+        break;
+
+    default:
+        break;
+    }
+
+    return success;
+}
+
+// TODO Finish or enhance implementation of cpu_fetch_execute
+int chip8_cpu_fetch_execute(chip8_cpu_t *cpu, struct Display *display)
+{
+    uint16_t fetched_op_code = chip8_cpu_fetch(cpu);
+    op_code_t op_code_type = chip8_decode_op(fetched_op_code);
+    int success = chip8_cpu_execute_op(op_code_type, cpu, fetched_op_code, display);
+    return success;
+}
