@@ -19,7 +19,7 @@
 #define OP_VALUE_OFFSET0(operation) ((operation) & OP_N_OFFSET)
 #define OP_VALUE_OFFSET1(operation) ((operation >> 4) & 0x0F)
 #define OP_VALUE_OFFSET2(operation) ((operation >> 8) & 0x0F)
-#define OP_VALUE_OFFSET3(operation) ((operation) & OP_MASK_OFFSET)
+#define OP_VALUE_OFFSET3(operation) (((operation) & OP_MASK_OFFSET) >> 12)
 
 /**
  * @brief TODO: Stack Struct Desc

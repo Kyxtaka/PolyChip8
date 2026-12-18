@@ -25,7 +25,7 @@ typedef struct
  * @param white_component Color component for white pixel
  * @return struct Display*
  */
-int chip8_display_init(struct Display display, int pixel, Color black_component, Color white_component);
+int chip8_display_init(struct Display *display, int pixel, Color black_component, Color white_component);
 
 /**
  * @brief Enter to a while true main loop and start rening every cpu instruction
@@ -36,4 +36,6 @@ int chip8_display_init(struct Display display, int pixel, Color black_component,
  * @param main_loop_stop A point that refers to the boolean value used to stop the main loop (ptr)
  */
 void chip8_display_main_loop(struct Display *display, chip8_cpu_t *cpu, bool *main_loop_stop);
+
+void chip8_stop_main_flag_raised(bool *main_loop_stop);
 #endif
