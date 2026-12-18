@@ -108,3 +108,10 @@ void chip8_load_rom(chip8_ram_t *ram, char *path)
         ram_address++;
     }
 }
+
+uint16_t chip8_ram_fetch_op_code(chip8_ram_t *ram, uint16_t address)
+{
+    uint8_t high_byte = chip8_ram_read(ram, address);
+    uint8_t low_byte = chip8_ram_read(ram, address + 1);
+    return (uint16_t)(((uint16_t)high_byte << 8) | low_byte);
+}
