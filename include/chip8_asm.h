@@ -27,7 +27,7 @@ int CLS(struct Display *display);
  *
  * @return
  */
-int DRW(struct Display *display, uint16_t *I, uint8_t *Vx_t[16], uint8_t Vx, uint8_t Vy, uint8_t n, chip8_ram_t *ram);
+int DRW(struct Display *display, uint16_t *I, uint8_t *Vx_t, uint8_t Vx, uint8_t Vy, uint8_t n, chip8_ram_t *ram);
 
 /**
  * @brief
@@ -36,7 +36,7 @@ int DRW(struct Display *display, uint16_t *I, uint8_t *Vx_t[16], uint8_t Vx, uin
  * @param Vx
  * @param Vx_value
  */
-void LVR(uint8_t *Vx_t[16], uint8_t Vx, uint8_t Vx_value);
+void LVR(uint8_t *Vx_t, uint8_t Vx, uint8_t Vx_value);
 
 /**
  * @brief

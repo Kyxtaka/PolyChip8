@@ -4,10 +4,11 @@
 #include <stdlib.h>
 #include "chip8_ram.h"
 #include <display/display.h>
+#include "chip8_asm.h"
 // #include "display/display.h"
 
-#define OP_MASK_OFFSET = 0xF000
-#define OP_N_OFFSET = 0x000F
+#define OP_MASK_OFFSET 0xF000
+#define OP_N_OFFSET 0x000F
 
 // Assumung that a 2 Byte instruction [IIII] [IIII] [IIII] [IIII]
 // OFFEST0 = ---- ---- ---- IIII (right)
@@ -22,7 +23,7 @@
 
 /**
  * @brief TODO: Stack Struct Desc
- * 
+ *
  */
 typedef struct
 {
@@ -32,7 +33,7 @@ typedef struct
 
 /**
  * @brief TODO: CPU Struct desctiption
- * 
+ *
  */
 typedef struct
 {
@@ -45,13 +46,19 @@ typedef struct
     chip8_ram_t *ram;
 } chip8_cpu_t;
 
-// typedef enum {
-//     CLS,
-//     DRW,
-//     LVR,
-//     LAR,
-//     JMP
-// } op_code_t;
+/**
+ * @brief TODO doc
+ *
+ */
+typedef enum
+{
+    NOT_IMPLEMENTED,
+    OP_CLS,
+    OP_DRW,
+    OP_LVR,
+    OP_LAR,
+    OP_JMP
+} op_code_t;
 
 /***************************************************************/
 /*                              CPU FUNCTION                   */
@@ -67,37 +74,44 @@ chip8_cpu_t *chip8_cpu_init(chip8_ram_t *ram);
 
 /**
  * @brief TODO: Doc
- * 
- * @param cpu 
+ *
+ * @param cpu
  */
 void chip8_cpu_destroy(chip8_cpu_t *cpu);
 
-// op_code_t decode_op(uint8_t byte_offset_0, uint8_t byte_offset_1, uint8_t byte_offset_2, uint8_t byte_offset_3);
+/**
+ * @brief TODO: Doc
+ *
+ * @return uint16_t
+ */
+uint16_t chip8_cpu_fetch(chip8_cpu_t *cpu);
+
+/**
+ * @brief TODO Doc
+ *
+ * @param op_code
+ * @return op_code_t
+ */
+op_code_t chip8_decode_op(uint16_t op_code);
 
 /**
  * @brief TODO: Doc
- * 
- * @return uint8_t 
+ *
+ * @param op_code
+ * @param cpu
+ * @param display
+ * @return int
  */
-uint8_t chip8_cpu_fetch(chip8_cpu_t);
+int chip8_cpu_execute_op(op_code_t op_code, chip8_cpu_t *cpu, uint16_t op_code_value, struct Display *display);
 
 /**
- * @brief TODO: Doc
- * 
- * @param op_code 
- * @param cpu 
- * @param display 
- * @return int 
+ * @brief
+ *
+ * @param cpu
+ * @param display
+ * @return int
  */
-int chip8_cpu_execute_op(char op_code, chip8_cpu_t *cpu, struct Display *display);
-
-/**
- * @brief TODO: Doc
- * 
- * @param cpu 
- * @param display 
- */
-void chip8_cpu_fetch_execute(chip8_cpu_t *cpu, struct Display *display);
+int chip8_cpu_fetch_execute(chip8_cpu_t *cpu, struct Display *display);
 
 /******************************************************************/
 /*                              STACK FUNCTION                   */
@@ -111,8 +125,6 @@ int chip8_stack_pop(chip8_stack_t *stack, uint16_t *out_value);
 bool chip8_stack_is_empty(chip8_stack_t *stack);
 bool chip8_stack_is_full(chip8_stack_t *stack);
 void chip8_stack_is_reset(chip8_stack_t *stack);
-
-
 
 // core functions
 // uint8_t get_operation_mask(uint16_t opcode);

@@ -15,9 +15,10 @@
 extern int RAM_ERROR;
 
 // define a new type --> struct is not mandatory anymore for sizeof and other declaration
+
 /**
  * @brief Init an emulated RAM component
- * 
+ *
  */
 typedef struct
 {
@@ -25,15 +26,15 @@ typedef struct
 } chip8_ram_t;
 
 /**
- * @brief Ram Init 
- *  TODO doc
- * @return chip8_ram_t* 
+ * @brief Ram Init TODO: Doc
+ *
+ * @return chip8_ram_t*
  */
 chip8_ram_t *chip8_ram_init();
 
 /**
  * @brief Read ram data at en address
- * 
+ *
  * @param ram struct RAM (ptr)
  * @param address address value between 0 - 4096
  * @return uint8_t The value that repressent the byte at 'address'
@@ -41,50 +42,50 @@ chip8_ram_t *chip8_ram_init();
 uint8_t chip8_ram_read(chip8_ram_t *ram, uint16_t address);
 
 /**
- * @brief 
- * 
- * @param ram 
- * @param address 
- * @param value 
+ * @brief TODO: Doc
+ *
+ * @param ram
+ * @param address
+ * @param value
  */
 void chip8_ram_write(chip8_ram_t *ram, uint16_t address, uint8_t value);
 
 /**
- * @brief 
- * 
- * @param ram 
+ * @brief TODO: Doc
+ *
+ * @param ram
  */
 void chip8_ram_destroy(chip8_ram_t *ram);
 
 /**
- * @brief 
- * 
+ * @brief
+ *
  */
 void chip8_ram_last_operation_status();
 
 /**
- * @brief 
- * 
- * @param reset_status 
- * @return true 
- * @return false 
+ * @brief TODO: Doc
+ *
+ * @param reset_status
+ * @return true
+ * @return false
  */
 bool chip8_ram_check_status(bool reset_status);
 
 /**
- * @brief 
- * 
- * @param ram 
- * @param file_path 
+ * @brief TODO: Doc
+ *
+ * @param ram
+ * @param file_path
  */
 void chip8_load_rom(chip8_ram_t *ram, char *file_path);
 
 /**
- * @brief 
- * 
- * @param ram 
- * @param address 
- * @return uint16_t 
+ * @brief TODO: Doc
+ *
+ * @param ram
+ * @param address
+ * @return uint16_t
  */
-uint16_t chip8_ram_fetch_op(chip8_ram_t *ram, uint16_t address);
+uint16_t chip8_ram_fetch_op_code(chip8_ram_t *ram, uint16_t address);
 #endif

@@ -35,20 +35,33 @@ int CLS(struct Display *display)
  * @param ram pointer to the chip8_ram_memory
  * @return int 0 if success or 1 if error
  */
-int DRW(struct Display *display, uint16_t *I, uint8_t *Vx_t[16], uint8_t Vx, uint8_t Vy, uint8_t n, chip8_ram_t *ram)
+int DRW(struct Display *display, uint16_t *I, uint8_t *Vx_t, uint8_t Vx, uint8_t Vy, uint8_t n, chip8_ram_t *ram)
 {
+    if (!display || !I || !Vx_t || !ram)
+        return 1;
     struct Sprite *sprite = malloc(sizeof(struct Sprite));
     if (Sprite_init(sprite, n))
+    {
+        free(sprite);
         return 1;
+    }
     for (int i = 0; i < n; i++)
     {
         uint8_t byte = chip8_ram_read(ram, *(I + i));
         if (Sprite_add(sprite, byte))
+        {
+            Sprite_clear(sprite);
             return 1;
+        }
     }
-    if (Display_DRW(display, sprite, *Vx_t[Vx], *Vx_t[Vy], Vx_t[0xF]))
+    if (Display_DRW(display, sprite, Vx_t[Vx], Vx_t[Vy], &Vx_t[0xF]))
+    {
+        Sprite_clear(sprite);
         return 1;
-    Display_update(display);
+    }
+    if (Display_update(display))
+        return 1;
+    Sprite_clear(sprite);
     return 0;
 }
 
@@ -59,9 +72,9 @@ int DRW(struct Display *display, uint16_t *I, uint8_t *Vx_t[16], uint8_t Vx, uin
  * @param Vx
  * @param Vx_value
  */
-void LVR(uint8_t *Vx_t[16], uint8_t Vx, uint8_t Vx_value)
+void LVR(uint8_t *Vx_t, uint8_t Vx, uint8_t Vx_value)
 {
-    *(Vx_t[Vx]) = Vx_value;
+    Vx_t[Vx] = Vx_value;
 }
 
 /**
@@ -83,5 +96,5 @@ void LAR(uint16_t *I, uint16_t I_value)
  */
 void JMP(uint16_t *pc, uint16_t nnn)
 {
-    *pc = nnn;
+    *pc = *pc + nnn;
 }
