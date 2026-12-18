@@ -35,6 +35,6 @@ int main(int argc, char *argv[])
     chip8_display_main_loop(&display, cpu, &main_loop_stop);
     SDL_Delay(250);
     printf("test end");
-    // Display_destroy(&display);
+    Display_destroy(&display);
     return 0;
 }
