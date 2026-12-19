@@ -21,11 +21,11 @@ int main(int argc, char *argv[])
     SDL_Log("CPU and RAM initiated");
 
     // // use it if you use vscode debugger
-    // char *rom_path = strdup(MY_ROM_PATH);
-    // chip8_load_rom(ram, strcat(rom_path, "/static/rom/1-chip8-logo.ch8"));
+    char *rom_path = strdup(MY_ROM_PATH);
+    chip8_load_rom(ram, strcat(rom_path, "/static/rom/1-chip8-logo.ch8"));
 
     // use it if run the binary
-    chip8_load_rom(ram, "./rom/1-chip8-logo.ch8");
+    // chip8_load_rom(ram, "./rom/1-chip8-logo.ch8");
 
     // Display init + main loop display section
     Color black_component_color = {0, 0, 0};
@@ -35,7 +35,7 @@ int main(int argc, char *argv[])
     chip8_display_init(&display, 10, black_component_color, white_component_color);
     SDL_Log("Display initialized");
     chip8_display_main_loop(&display, cpu, &main_loop_stop);
-    SDL_Delay(250);
+    SDL_Delay(100);
     SDL_Log("Out of Displau Main Loop");
     Display_destroy(&display);
     SDL_Log("Destroyed display");

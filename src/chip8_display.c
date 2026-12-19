@@ -26,8 +26,9 @@ void chip8_display_main_loop(struct Display *display, chip8_cpu_t *cpu, bool *ma
     {
         chip8_cpu_fetch_execute(cpu, display); // TODO, continue to implement and enhance cpu fetch execute
         // ++i;
+        Display_update(display);
         SDL_LogInfo(SDL_LOG_CATEGORY_SYSTEM,"CPU fetch/execute operation %d", ++i);
-        SDL_Delay(250); // value used  in the example
+        SDL_Delay(60); // value used  in the example
     }
     SDL_Log("End main loop");
 //     for (int i = 0; i < 512; i++)
