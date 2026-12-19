@@ -11,31 +11,32 @@
 
 int main(int argc, char *argv[])
 {
-    // char *rom_path = strdup(MY_ROM_PATH);
-    // chip8_load_rom(ram, strcat(rom_path, "/static/rom/1-chip8-logo.ch8"));
-
-    // compent init : cpu (registry + stack) + init ram (tab + sp)
     SDL_Log("argc: %d and argv ptr: %p", argc, argv); // added this to avoid -Wunused parametter in compilation process
+
+    // ********************** RAM + CPU ini **********************
     chip8_ram_t *ram = chip8_ram_init();
     chip8_cpu_t *cpu = chip8_cpu_init(ram);
     SDL_Log("CPU and RAM initiated");
+    // ***********************************************************
 
-    // // use it if you use vscode debugger
-    char *rom_path = strdup(MY_ROM_PATH);
-    chip8_load_rom(ram, strcat(rom_path, "/static/rom/1-chip8-logo.ch8"));
+    // ********************** use it if you use vscode debugger *************************
+    // char *rom_path = strdup(MY_ROM_PATH);
+    // chip8_load_rom(ram, strcat(rom_path, "/static/rom/1-chip8-logo.ch8"));
+    // **********************************************************************************
 
-    // use it if run the binary
-    // chip8_load_rom(ram, "./rom/1-chip8-logo.ch8");
+    // ********************** use it if you use vscode debugger *************************
+    chip8_load_rom(ram, "./rom/1-chip8-logo.ch8");
+    // **********************************************************************************
 
-    // Display init + main loop display section
+    // ********************** DISPLAY INIT + Main Loop **********************
     Color black_component_color = {0, 0, 0};
     Color white_component_color = {0, 255, 0};
     bool main_loop_stop = false;
     struct Display display;
-    chip8_display_init(&display, 10, black_component_color, white_component_color);
+    int d_init_status = chip8_display_init(&display, 10, black_component_color, white_component_color);
     SDL_Log("Display initialized");
-    chip8_display_main_loop(&display, cpu, &main_loop_stop);
-    SDL_Delay(100);
+    int d_runing_status = chip8_display_main_loop(&display, cpu, &main_loop_stop);
+    SDL_Log("Display init status: %d and Display runnin status at end: %d", d_init_status, d_runing_status);
     SDL_Log("Out of Displau Main Loop");
     Display_destroy(&display);
     SDL_Log("Destroyed display");

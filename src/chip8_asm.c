@@ -59,8 +59,6 @@ int DRW(struct Display *display, uint16_t *I, uint8_t *Vx_t, uint8_t Vx, uint8_t
         Sprite_clear(sprite);
         return 1;
     }
-    if (Display_update(display))
-        return 1;
     Sprite_clear(sprite);
     return 0;
 }
