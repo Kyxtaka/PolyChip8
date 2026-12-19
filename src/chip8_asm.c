@@ -47,7 +47,7 @@ int DRW(struct Display *display, uint16_t *I, uint8_t *Vx_t, uint8_t Vx, uint8_t
     }
     for (int i = 0; i < n; i++)
     {
-        uint8_t byte = chip8_ram_read(ram, *(I + i));
+        uint8_t byte = chip8_ram_read(ram, *I + i);
         if (Sprite_add(sprite, byte))
         {
             Sprite_clear(sprite);
@@ -59,8 +59,6 @@ int DRW(struct Display *display, uint16_t *I, uint8_t *Vx_t, uint8_t Vx, uint8_t
         Sprite_clear(sprite);
         return 1;
     }
-    if (Display_update(display))
-        return 1;
     Sprite_clear(sprite);
     return 0;
 }
@@ -96,5 +94,5 @@ void LAR(uint16_t *I, uint16_t I_value)
  */
 void JMP(uint16_t *pc, uint16_t nnn)
 {
-    *pc = *pc + nnn;
+    *pc = nnn;
 }
