@@ -5,7 +5,6 @@
 #include "chip8_ram.h"
 #include <display/display.h>
 #include "chip8_asm.h"
-// #include "display/display.h"
 
 #define OP_MASK_OFFSET 0xF000
 #define OP_N_OFFSET 0x000F
@@ -19,7 +18,7 @@
 #define OP_VALUE_OFFSET0(operation) ((operation) & OP_N_OFFSET)
 #define OP_VALUE_OFFSET1(operation) ((operation >> 4) & 0x0F)
 #define OP_VALUE_OFFSET2(operation) ((operation >> 8) & 0x0F)
-#define OP_VALUE_OFFSET3(operation) ((operation) & OP_MASK_OFFSET)
+#define OP_VALUE_OFFSET3(operation) (((operation) & OP_MASK_OFFSET) >> 12)
 
 /**
  * @brief TODO: Stack Struct Desc
@@ -47,7 +46,7 @@ typedef struct
 } chip8_cpu_t;
 
 /**
- * @brief TODO doc
+ * @brief TODO: DOC
  *
  */
 typedef enum
@@ -87,15 +86,15 @@ void chip8_cpu_destroy(chip8_cpu_t *cpu);
 uint16_t chip8_cpu_fetch(chip8_cpu_t *cpu);
 
 /**
- * @brief TODO Doc
+ * @brief Decode and return the ASM operator given by a 2 bytes binary code
  *
- * @param op_code
- * @return op_code_t
+ * @param op_code The binary operator code (2 bytes) 
+ * @return op_code_t The operator label, given from op_code_t enum (A list)
  */
 op_code_t chip8_decode_op(uint16_t op_code);
 
 /**
- * @brief TODO: Doc
+ * @brief Make CPU Execute a 2 byte binary instruction
  *
  * @param op_code
  * @param cpu
@@ -105,13 +104,21 @@ op_code_t chip8_decode_op(uint16_t op_code);
 int chip8_cpu_execute_op(op_code_t op_code, chip8_cpu_t *cpu, uint16_t op_code_value, struct Display *display);
 
 /**
- * @brief
- *
- * @param cpu
- * @param display
- * @return int
+ * @brief Run a CPU cycle, fetch ROM DATA Instruction -> Decode -> Execute (also edit cpu registry)
+ * 
+ * @param cpu The CPU processor instance
+ * @param display The display instance
+ * @return int returns 0 if everything succeed, 1 otherwise
  */
 int chip8_cpu_fetch_execute(chip8_cpu_t *cpu, struct Display *display);
+
+/**
+ * @brief Decement CPU Delay and Sound timer
+ * 
+ * @param cpu The cpu adresse
+ * @return int 0 success or 1 if an error occured
+ */
+int chip8_cpu_tick_timers(chip8_cpu_t *cpu);
 
 /******************************************************************/
 /*                              STACK FUNCTION                   */
@@ -125,8 +132,4 @@ int chip8_stack_pop(chip8_stack_t *stack, uint16_t *out_value);
 bool chip8_stack_is_empty(chip8_stack_t *stack);
 bool chip8_stack_is_full(chip8_stack_t *stack);
 void chip8_stack_is_reset(chip8_stack_t *stack);
-
-// core functions
-// uint8_t get_operation_mask(uint16_t opcode);
-// execute instruction cylcle
 #endif

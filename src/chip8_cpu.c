@@ -180,11 +180,21 @@ int chip8_cpu_execute_op(op_code_t op_code, chip8_cpu_t *cpu, uint16_t op_code_v
     return success;
 }
 
-// TODO Finish or enhance implementation of cpu_fetch_execute
 int chip8_cpu_fetch_execute(chip8_cpu_t *cpu, struct Display *display)
 {
     uint16_t fetched_op_code = chip8_cpu_fetch(cpu);
     op_code_t op_code_type = chip8_decode_op(fetched_op_code);
     int success = chip8_cpu_execute_op(op_code_type, cpu, fetched_op_code, display);
     return success;
+}
+
+int chip8_cpu_tick_timers(chip8_cpu_t *cpu)
+{
+    if (!cpu)
+        return 1;
+    if (cpu->dt)
+        cpu->dt--;
+    if (cpu->st)
+        cpu->st--;
+    return 0;
 }
