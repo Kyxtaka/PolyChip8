@@ -1,0 +1,6 @@
+/*
+    CONFIG FILE TO SET GLOBAL CONST FOR ROM PATHs for debug mode
+    I cerated this file for test only, just for VSCode Debugger to use an absolute path 
+    initiated with cmake configure file at compilation
+*/
+#define MY_ROM_PATH "@MY_ROM_PATH@"
