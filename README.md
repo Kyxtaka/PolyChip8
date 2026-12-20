@@ -6,6 +6,10 @@ Email: nathan.randriantsoa.pro@gmail.com
 This code managament and quality of this project is based from what I learn in my BUT3 in software developement
 For some example of code implementation --> refers to my previous repo Kyxtaka/TDTP-C or my School OpenGL TP
 
+#### Contributors
+
+Contributor 1: Tendry MANAMBITSOA
+
 # PolyChip8 Development Setup
 
 This guide describes the tools and SDL2 dependency needed to work on PolyChip8.
@@ -17,11 +21,38 @@ Choose one compiler/toolchain for your platform and one way to provide SDL2.
 - CMake 3.21 or newer (the project uses CMake Presets version 3)
 - A C compiler and its build tools
 - SDL2 development files
+- VS Code
+- Some VS code extensions
+
+**Install VS Code extension**
+```sh
+code --install-extension cschlosser.doxdocgen
+code --install-extension donjayamanne.githistory
+code --install-extension esbenp.prettier-vscode
+code --install-extension fanaticpythoner.better-todo-tree
+code --install-extension kylinideteam.cmake-intellisence
+code --install-extension mhutchie.git-graph
+code --install-extension ms-azuretools.vscode-containers
+code --install-extension ms-vscode-remote.remote-containers
+code --install-extension ms-vscode-remote.remote-ssh-edit
+code --install-extension ms-vscode-remote.remote-wsl
+code --install-extension ms-vscode.cmake-tools
+code --install-extension ms-vscode.cpp-devtools
+code --install-extension ms-vscode.cpptools
+code --install-extension ms-vscode.cpptools-extension-pack
+code --install-extension ms-vscode.cpptools-themes
+code --install-extension ms-vscode.hexeditor
+code --install-extension ms-vscode.makefile-tools
+code --install-extension twxs.cmake
+code --install-extension wayou.vscode-todo-highlight
+```
 
 ## Dev rules: 
 
 - alayws format code before pushing `prettier code formatter`
 - always fetch targeted branch
+- resolve any conflict locally
+- Then create a PR to the target merging branch
 
 ## Debug
 You can debug your code with C/C++ vscode debugger, by clicking on the debug icon and choose (gdb) Launch Debug

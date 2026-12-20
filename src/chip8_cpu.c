@@ -96,7 +96,7 @@ uint16_t chip8_cpu_fetch(chip8_cpu_t *cpu)
 op_code_t chip8_decode_op(uint16_t op_code)
 {
     uint8_t byte_offset_0 = (uint8_t)OP_VALUE_OFFSET0(op_code); // the firs 4 bits from the right
-    // uint8_t byte_offset_1 = (uint8_t)OP_VALUE_OFFSET1(op_code);
+    uint8_t byte_offset_1 = (uint8_t)OP_VALUE_OFFSET1(op_code);
     uint8_t byte_offset_2 = (uint8_t)OP_VALUE_OFFSET2(op_code);
     uint8_t byte_offset_3 = (uint8_t)OP_VALUE_OFFSET3(op_code);
     op_code_t op = NOT_IMPLEMENTED;
